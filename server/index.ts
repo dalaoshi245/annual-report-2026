@@ -39,8 +39,8 @@ const configured = !!cfg.apiKey;
 
 const app = express();
 app.disable('x-powered-by');
-// 只有部署在反向代理后面才信任代理头，否则任何人都能伪造 X-Forwarded-For 绕过限流
-app.set('trust proxy', cfg.trustProxy ? 1 : false);
+// 部署在云平台反向代理后面时识别真实访客 IP
+app.set('trust proxy', 1);
 
 /* ---------------------------------------------------------------- 安全响应头 */
 app.use((req, res, next) => {
