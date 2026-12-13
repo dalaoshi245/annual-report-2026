@@ -42,29 +42,12 @@ app.disable('x-powered-by');
 // 部署在云平台反向代理后面时识别真实访客 IP
 app.set('trust proxy', 1);
 
-/* ---------------------------------------------------------------- 安全响应头 */
+/* ---------------------------------------------------------------- 基础响应头 */
 app.use((req, res, next) => {
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Referrer-Policy', 'no-referrer');
-  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   // 接口响应里带有用户的截图缩略图与分析结果，任何一层缓存都不该留存
   if (req.path.startsWith('/api/')) res.setHeader('Cache-Control', 'no-store');
   next();
 });
-
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self' data:",
-  "connect-src 'self' data:",
-  "worker-src 'self' blob:",
-  "object-src 'none'",
-  "base-uri 'none'",
-  "frame-ancestors 'self' https://*.modelscope.cn https://modelscope.cn https://*.ms.show",
-  "form-action 'self'",
-].join('; ');
 
 /* -------------------------------------------------------------------- 限流 */
 const rateLimited = (message: string, hint: string) => (_req: Request, res: Response) => {
@@ -179,7 +162,6 @@ if (hasWeb) {
   app.use((req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
     if (!req.accepts('html') || path.extname(req.path) || /\/\./.test(req.path)) return next();
-    res.setHeader('Content-Security-Policy', CSP);
     res.setHeader('Cache-Control', 'no-cache');
     res.sendFile(indexHtml);
   });
