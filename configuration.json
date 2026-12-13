@@ -1,0 +1,6 @@
+{
+  "framework": "docker",
+  "docker": {
+    "port": 7860
+  }
+}
