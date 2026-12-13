@@ -221,7 +221,7 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
 });
 
 /* ---------------------------------------------------------------------- 启动 */
-const server = app.listen(cfg.port, process.env.HOST ?? '::', () => {
+const server = app.listen(cfg.port, process.env.HOST ?? '0.0.0.0', () => {
   console.log('');
   console.log('  个人年度总结 · 2026 双面画册');
   console.log(`  服务地址   http://localhost${cfg.port === 80 ? '' : `:${cfg.port}`}`);
