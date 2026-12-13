@@ -44,11 +44,9 @@ app.set('trust proxy', cfg.trustProxy ? 1 : false);
 
 /* ---------------------------------------------------------------- 安全响应头 */
 app.use((req, res, next) => {
-  res.setHeader('X-Content-Type-Options', 'no-sniff');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
-  res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   // 接口响应里带有用户的截图缩略图与分析结果，任何一层缓存都不该留存
   if (req.path.startsWith('/api/')) res.setHeader('Cache-Control', 'no-store');
   next();
@@ -64,7 +62,7 @@ const CSP = [
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'none'",
-  "frame-ancestors 'none'",
+  "frame-ancestors 'self' https://*.modelscope.cn https://modelscope.cn https://*.ms.show",
   "form-action 'self'",
 ].join('; ');
 
