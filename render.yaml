@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: annual-report-2026
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: GLM_MODEL
+        value: glm-5.4
+      - key: ZHIPU_API_KEY
+        sync: false

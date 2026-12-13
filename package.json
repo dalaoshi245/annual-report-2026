@@ -1,0 +1,48 @@
+{
+  "name": "annual-report-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "个人年度总结 · 2026 双面画册 —— 跨平台个人年度视觉叙事创作平台（智谱 GLM-5.4）",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.server.json",
+    "build": "npm run typecheck && vite build && node scripts/build-server.mjs",
+    "start": "node scripts/start.mjs",
+    "stub": "tsx scripts/mock-upstream.ts",
+    "selftest": "tsx scripts/selftest.ts",
+    "test:e2e": "tsx scripts/e2e-server.ts",
+    "test:real": "tsx scripts/real-run.ts",
+    "test": "npm run selftest && npm run test:e2e",
+    "check:design": "tsx scripts/check-design.ts"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "html-to-image": "^1.11.13",
+    "jszip": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/anton": "^5.3.0",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "concurrently": "^10.1.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8"
+  }
+}

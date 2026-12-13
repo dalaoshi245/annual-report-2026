@@ -1,0 +1,110 @@
+/* =====================================================================
+   海报（.pv）。逻辑尺寸 720×960（3:4）或 540×960（9:16），导出时 2 倍栅格化。
+   配色全部来自 PosterView 下发的 CSS 变量（语义色位），这里只描述规则。
+   全表没有渐变、没有模糊阴影、没有毛玻璃。
+   ===================================================================== */
+
+.pv {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--f-sans);
+  color: var(--body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  isolation: isolate;
+}
+.pv *, .pv *::before, .pv *::after { box-sizing: border-box; margin: 0; }
+
+/* ---------- 文本原子：外框固定，高光 / 锐评两层叠在同一格 ---------- */
+.pv .duo { position: relative; display: grid; overflow: hidden; overflow-wrap: anywhere; }
+.pv .duo > span { grid-area: 1 / 1; display: block; min-width: 0; min-height: 0; white-space: inherit; }
+.pv .duo-a, .pv .duo-b {
+  transition: opacity .2s ease var(--d, 0ms), transform .26s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms);
+}
+.pv.mode-highlight .duo-b { opacity: 0; transform: translate3d(0, 16%, 0); }
+.pv.mode-roast .duo-a { opacity: 0; transform: translate3d(0, -12%, 0); }
+
+.pv .pv-body { position: absolute; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+
+/* ---------- 页眉 / 页脚 ---------- */
+.pv .pv-topline { position: absolute; left: var(--p); right: var(--p); top: calc(var(--p) - 14px); height: 2px; background: var(--line); }
+.pv.mode-roast .pv-topline { background: var(--hot-ink); }
+.pv .pv-head { position: absolute; left: var(--p); right: var(--p); top: var(--p); display: flex; justify-content: space-between; align-items: baseline; }
+.pv .pv-meta {
+  font-family: var(--f-mono); font-weight: 600; font-size: calc(13px * var(--k)); line-height: 24px;
+  letter-spacing: .08em; color: var(--muted); white-space: nowrap;
+}
+.pv .pv-no { color: var(--chrome, var(--ink)); }
+.pv.mode-roast .pv-no { color: var(--hot-text); }
+.pv .pv-foot { position: absolute; left: var(--p); right: var(--p); top: var(--foot-top); display: flex; justify-content: space-between; align-items: center; height: 24px; }
+.pv .pv-tag { display: flex; align-items: center; gap: 6px; }
+.pv .tag-hl { display: block; color: var(--accent-text); }
+.pv .tag-rs { display: none; color: var(--hot-text); }
+.pv.mode-roast .tag-hl { display: none; }
+.pv.mode-roast .tag-rs { display: block; }
+
+/* ---------- 锐评审计章：切到锐评态时盖章落下 ---------- */
+.pv .stamp {
+  position: absolute; top: calc(var(--p) + 44px); right: var(--p);
+  display: flex; align-items: center; gap: calc(8px * var(--k));
+  padding: calc(8px * var(--k)) calc(12px * var(--k));
+  background: var(--hot); color: var(--on-hot);
+  opacity: 0; transform: rotate(-7deg) scale(1.4); pointer-events: none;
+}
+.pv .stamp-t { font-family: var(--f-sans); font-weight: 800; font-size: calc(16px * var(--k)); line-height: calc(20px * var(--k)); letter-spacing: .04em; white-space: nowrap; }
+.pv .stamp-s { font-family: var(--f-mono); font-weight: 600; font-size: calc(11.5px * var(--k)); line-height: calc(20px * var(--k)); letter-spacing: .04em; white-space: nowrap; }
+.pv.mode-roast .stamp { opacity: 1; transform: rotate(-7deg) scale(1); animation: pv-stamp .36s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes pv-stamp {
+  from { opacity: 0; transform: rotate(-16deg) scale(1.7); }
+  to { opacity: 1; transform: rotate(-7deg) scale(1); }
+}
+
+/* ---------- 各版式的强调色：高光态用强调色，锐评态换成锐评色 ---------- */
+/* 巨型数字 */
+.pv .gn-em { color: var(--accent-text); }
+.pv.mode-roast .gn-em { color: var(--hot-text); }
+.pv .gn-bar { background: var(--accent); }
+.pv.mode-roast .gn-bar { background: var(--hot); }
+/* 解构重复排印 */
+.pv .rt-em { color: var(--accent-ink); }
+.pv.mode-roast .rt-em { color: var(--hot-ink); }
+/* 航线 */
+.pv .rt-arc { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.pv.mode-roast .rt-arc { stroke: var(--hot); }
+.pv .rt-hub { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+.pv.mode-roast .rt-hub { fill: var(--hot); }
+.pv .rt-node { fill: var(--bg); stroke: var(--ink); stroke-width: 2; }
+/* 极客矩阵 */
+.pv .gm-em { color: var(--accent-text); }
+.pv .gm-bar { fill: var(--ink); opacity: .82; }
+.pv .gm-peak { fill: var(--accent); }
+.pv.mode-roast .gm-peak { fill: var(--hot); }
+.pv .gm-peak-label { color: var(--accent-text); }
+.pv.mode-roast .gm-peak-label { color: var(--hot-text); }
+/* 杂志榜单 */
+.pv .rk-bar-a { background: var(--block); color: var(--on-block); }
+.pv .rk-bar-b { background: var(--accent); color: var(--on-accent); }
+.pv.mode-roast .rk-bar-b { background: var(--hot); color: var(--on-hot); }
+.pv .rk-bar-c { border-top: 2px solid var(--ink); }
+/* 双面反差对撞 */
+.pv .sc-a { fill: var(--block); }
+.pv .sc-b { fill: var(--accent); }
+.pv.mode-roast .sc-b { fill: var(--hot); }
+.pv .sc-txt { color: var(--on-block); }
+.pv .sc-txt.on-b { color: var(--on-accent); }
+.pv.mode-roast .sc-txt.on-b { color: var(--on-hot); }
+.pv .sc-tag { background: var(--bg); border: 3px solid var(--ink); }
+/* 节奏轴 */
+.pv .tl-bar { fill: var(--ink); }
+.pv .tl-peak { fill: var(--accent-ink); }
+.pv.mode-roast .tl-peak { fill: var(--hot-ink); }
+.pv .tl-em { color: var(--accent-text); }
+.pv.mode-roast .tl-em { color: var(--hot-text); }
+
+/* ---------- 导出用静态模式：只渲染当前模式，关闭全部过渡与动画 ---------- */
+.pv.is-static *, .pv.is-static *::before, .pv.is-static *::after { transition: none !important; animation: none !important; }
+.pv.is-static .stamp { opacity: 1; transform: rotate(-7deg); }
+.pv.is-static .duo-a, .pv.is-static .duo-b { transform: none; }
+
+/* ---------- Design Linter 量测期间：关掉过渡与动画，保证读到的是各模式的终态 ---------- */
+.pv.is-linting *, .pv.is-linting *::before, .pv.is-linting *::after { transition: none !important; animation: none !important; }
